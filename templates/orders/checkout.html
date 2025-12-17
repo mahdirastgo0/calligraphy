@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}ثبت سفارش{% endblock %}
+{% block content %}
+<div class="row g-3">
+  <div class="col-lg-6">
+    <div class="card p-3 rounded-4">
+      <h5 class="fw-bold">خلاصه سبد</h5>
+      {% for l in lines %}
+        <div class="d-flex justify-content-between py-2 border-bottom" style="border-color:rgba(255,255,255,.08)!important;">
+          <span>{{ l.product.title }} × {{ l.qty }}</span>
+          <span>{{ l.line_total }}</span>
+        </div>
+      {% endfor %}
+      <div class="pt-3 fw-bold">مجموع: {{ total }}</div>
+    </div>
+  </div>
+
+  <div class="col-lg-6">
+    <div class="card p-3 rounded-4">
+      <h5 class="fw-bold">اطلاعات ارسال</h5>
+      {% if error %}<div class="alert alert-danger">{{ error }}</div>{% endif %}
+      <form method="post">
+        {% csrf_token %}
+        <input class="form-control mb-2" name="full_name" placeholder="نام و نام خانوادگی">
+        <input class="form-control mb-2" name="phone" placeholder="شماره تماس">
+        <textarea class="form-control mb-2" name="address" rows="4" placeholder="آدرس کامل"></textarea>
+        <button class="btn btn-primary w-100">ثبت سفارش</button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

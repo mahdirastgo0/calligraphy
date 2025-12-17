@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}فروشگاه{% endblock %}
+{% block content %}
+<form class="mb-3 d-flex gap-2" method="get">
+  <input class="form-control" name="q" placeholder="جستجو..." value="{{ q }}">
+  <button class="btn btn-outline-light">بگرد</button>
+</form>
+
+<div class="row g-3">
+  {% for p in products %}
+  <div class="col-12 col-md-6 col-lg-4">
+    <div class="card p-3 rounded-4 h-100">
+      <div class="mb-2">
+        {% with img=p.images.first %}
+          {% if img %}<img class="img-fluid rounded-4" src="{{ img.image.url }}">{% endif %}
+        {% endwith %}
+      </div>
+      <h5 class="fw-bold"><a href="{% url 'catalog:product_detail' p.slug %}">{{ p.title }}</a></h5>
+      <div class="d-flex justify-content-between align-items-center">
+        <span class="fw-bold">{{ p.price }} </span>
+        <form method="post" action="{% url 'cart:add' p.id %}">
+          {% csrf_token %}
+          <button class="btn btn-sm btn-primary">افزودن به سبد</button>
+        </form>
+      </div>
+    </div>
+  </div>
+  {% empty %}
+    <p>چیزی پیدا نشد.</p>
+  {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}{{ product.title }}{% endblock %}
+{% block content %}
+<div class="row g-4">
+  <div class="col-lg-6">
+    {% with img=product.images.first %}
+      {% if img %}<img class="img-fluid rounded-4" src="{{ img.image.url }}">{% endif %}
+    {% endwith %}
+    <div class="d-flex gap-2 mt-2 flex-wrap">
+      {% for img in product.images.all %}
+        <img src="{{ img.image.url }}" style="width:80px;height:80px;object-fit:cover" class="rounded-3">
+      {% endfor %}
+    </div>
+  </div>
+  <div class="col-lg-6">
+    <h2 class="fw-bold">{{ product.title }}</h2>
+    <p class="opacity-75">{{ product.description }}</p>
+    <h4 class="fw-bold">{{ product.price }}</h4>
+    <form method="post" action="{% url 'cart:add' product.id %}">
+      {% csrf_token %}
+      <button class="btn btn-primary btn-lg">افزودن به سبد</button>
+    </form>
+  </div>
+</div>
+{% endblock %}
